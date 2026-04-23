@@ -68,35 +68,12 @@ class CreateSendBase:
     def authorize_url(self, client_id, redirect_uri, scope, state=None):
         """Get the authorization URL for your application, given the application's
         client_id, redirect_uri, scope, and optional state data."""
-        params = [
-            ('client_id', client_id),
-            ('redirect_uri', redirect_uri),
-            ('scope', scope)
-        ]
-        if state:
-            params.append(('state', state))
-        return f"{CreateSend.oauth_uri}?{urlencode(params)}"
+        pass
 
     def exchange_token(self, client_id, client_secret, redirect_uri, code):
         """Exchange a provided OAuth code for an OAuth access token, 'expires in'
         value and refresh token."""
-        params = [
-            ('grant_type', 'authorization_code'),
-            ('client_id', client_id),
-            ('client_secret', client_secret),
-            ('redirect_uri', redirect_uri),
-            ('code', code),
-        ]
-        response = self._post('', urlencode(params),
-                              CreateSend.oauth_token_uri, "application/x-www-form-urlencoded")
-        access_token, expires_in, refresh_token = None, None, None
-        r = json_to_py(response)
-        if hasattr(r, 'error') and hasattr(r, 'error_description'):
-            err = "Error exchanging code for access token: "
-            err += f"{r.error} - {r.error_description}"
-            raise Exception(err)
-        access_token, expires_in, refresh_token = r.access_token, r.expires_in, r.refresh_token
-        return [access_token, expires_in, refresh_token]
+        pass
 
     def auth(self, auth):
         """Authenticate with the Campaign Monitor API using either OAuth or
@@ -109,35 +86,15 @@ class CreateSendBase:
 
         {'api_key': 'your api key'}
         """
-        self.auth_details = auth
+        pass
 
     def refresh_token(self):
         """Refresh an OAuth token given a refresh token."""
-        if (not self.auth_details or
-                not 'refresh_token' in self.auth_details or
-                not self.auth_details['refresh_token']):
-            raise Exception(
-                "auth_details['refresh_token'] does not contain a refresh token.")
-
-        refresh_token = self.auth_details['refresh_token']
-        params = [
-            ('grant_type', 'refresh_token'),
-            ('refresh_token', refresh_token)
-        ]
-        response = self._post('', urlencode(params),
-                              CreateSend.oauth_token_uri, "application/x-www-form-urlencoded")
-        new_access_token, new_expires_in, new_refresh_token = None, None, None
-        r = json_to_py(response)
-        new_access_token, new_expires_in, new_refresh_token = r.access_token, r.expires_in, r.refresh_token
-        self.auth({
-            'access_token': new_access_token,
-            'refresh_token': new_refresh_token})
-        return [new_access_token, new_expires_in, new_refresh_token]
+        pass
 
     def stub_request(self, expected_url, filename, status=None, body=None):
         """Stub a web request for testing."""
-        self.fake_web = True
-        self.faker = get_faker(expected_url, filename, status, body)
+        pass
 
     def make_request(self, method, path, params={}, body="", username=None,
                      password=None, base_uri=None, content_type=None):
@@ -240,14 +197,13 @@ class CreateSendBase:
         return self.make_request(path=path, method="GET", params=params, username=username, password=password)
 
     def _post(self, path, body="", base_uri=None, content_type=None):
-        return self.make_request(path=path, method="POST", body=body,
-                                 base_uri=base_uri, content_type=content_type)
+        pass
 
     def _put(self, path, body="", params={}):
-        return self.make_request(path=path, method="PUT", params=params, body=body)
+        pass
 
     def _delete(self, path, params={}):
-        return self.make_request(path=path, method="DELETE", params=params)
+        pass
 
 
 class CreateSend(CreateSendBase):
@@ -269,44 +225,35 @@ class CreateSend(CreateSendBase):
 
     def clients(self):
         """Gets your clients."""
-        response = self._get('/clients.json')
-        return json_to_py(response)
+        pass
 
     def billing_details(self):
         """Gets your billing details."""
-        response = self._get('/billingdetails.json')
-        return json_to_py(response)
+        pass
 
     def countries(self):
         """Gets valid countries."""
-        response = self._get('/countries.json')
-        return json_to_py(response)
+        pass
 
     def systemdate(self):
         """Gets the current date in your account's timezone."""
-        response = self._get('/systemdate.json')
-        return json_to_py(response).SystemDate
+        pass
 
     def timezones(self):
         """Gets valid timezones."""
-        response = self._get('/timezones.json')
-        return json_to_py(response)
+        pass
 
     def administrators(self):
         """Gets administrators associated with the account"""
-        response = self._get('/admins.json')
-        return json_to_py(response)
+        pass
 
     def get_primary_contact(self):
         """Retrieves the primary contact for this account"""
-        response = self._get('/primarycontact.json')
-        return json_to_py(response)
+        pass
 
     def set_primary_contact(self, email):
         """Assigns the primary contact for this account"""
-        params = {"email": email}
-        response = self._put('/primarycontact.json', params=params)
-        return json_to_py(response)
+        pass
 
     def external_session_url(self, email, chrome, url, integrator_id, client_id):
         """
@@ -328,11 +275,4 @@ class CreateSend(CreateSendBase):
         :returns Object containing a single field SessionUrl which represents
         the URL to initiate the external Campaign Monitor session.
         """
-        body = {
-            "Email": email,
-            "Chrome": chrome,
-            "Url": url,
-            "IntegratorID": integrator_id,
-            "ClientID": client_id}
-        response = self._put('/externalsession.json', json.dumps(body))
-        return json_to_py(response)
+        pass

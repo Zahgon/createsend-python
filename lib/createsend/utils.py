@@ -80,31 +80,7 @@ class VerifiedHTTPSConnection(HTTPSConnection):
     """
 
     def connect(self):
-        self.connection_kwargs = {}
-        self.connection_kwargs.update(timeout=self.timeout)
-        self.connection_kwargs.update(source_address=self.source_address)
-
-        sock = socket.create_connection(
-            (self.host, self.port), **self.connection_kwargs)
-
-        if self._tunnel_host:
-            self._tunnel()
-
-        cert_path = os.path.join(os.path.dirname(__file__), 'cacert.pem')
-
-        context = ssl.SSLContext(protocol=ssl.PROTOCOL_TLS_CLIENT)
-        context.verify_mode = ssl.CERT_REQUIRED
-        context.load_verify_locations(cert_path)
-        if hasattr(self, 'cert_file') and hasattr(self, 'key_file') and self.cert_file and self.key_file:
-            context.load_cert_chain(certfile=self.cert_file, keyfile=self.key_file)
-        self.sock = context.wrap_socket(sock, server_hostname=self.host)
-
-        try:
-            match_hostname(self.sock.getpeercert(), self.host)
-        except CertificateError:
-            self.sock.shutdown(socket.SHUT_RDWR)
-            self.sock.close()
-            raise
+        pass
 
 
 def json_to_py(o):
@@ -154,10 +130,7 @@ def get_faker(expected_url, filename, status=None, body=None):
             self.body = body
 
         def open(self):
-            if self.filename:
-                return open(f"{os.path.dirname(os.path.dirname(__file__))}/../test/fixtures/{self.filename}", mode='rb').read()
-            else:
-                return ''
+            pass
 
         def createsend_url(self, url):
             if url.startswith("http"):

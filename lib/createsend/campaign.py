@@ -32,20 +32,7 @@ class Campaign(CreateSendBase):
           which the campaign will be sent.
         :returns String representing the ID of the newly created campaign.
         """
-        body = {
-            "Subject": subject,
-            "Name": name,
-            "FromName": from_name,
-            "FromEmail": from_email,
-            "ReplyTo": reply_to,
-            "HtmlUrl": html_url,
-            "TextUrl": text_url,
-            "ListIDs": list_ids,
-            "SegmentIDs": segment_ids}
-        response = self._post("/campaigns/%s.json" %
-                              client_id, json.dumps(body))
-        self.campaign_id = json_to_py(response)
-        return self.campaign_id
+        pass
 
     def create_from_template(self, client_id, subject, name, from_name,
                              from_email, reply_to, list_ids, segment_ids, template_id, template_content):
@@ -70,122 +57,59 @@ class Campaign(CreateSendBase):
           for full details of template content format.
         :returns String representing the ID of the newly created campaign.
         """
-        body = {
-            "Subject": subject,
-            "Name": name,
-            "FromName": from_name,
-            "FromEmail": from_email,
-            "ReplyTo": reply_to,
-            "ListIDs": list_ids,
-            "SegmentIDs": segment_ids,
-            "TemplateID": template_id,
-            "TemplateContent": template_content}
-        response = self._post("/campaigns/%s/fromtemplate.json" %
-                              client_id, json.dumps(body))
-        self.campaign_id = json_to_py(response)
-        return self.campaign_id
+        pass
 
     def send_preview(self, recipients, personalize="fallback"):
         """Sends a preview of this campaign."""
-        body = {
-            "PreviewRecipients": [recipients] if isinstance(recipients, str) else recipients,
-            "Personalize": personalize}
-        response = self._post(self.uri_for("sendpreview"), json.dumps(body))
+        pass
 
     def send(self, confirmation_email, send_date="immediately"):
         """Sends this campaign."""
-        body = {
-            "ConfirmationEmail": confirmation_email,
-            "SendDate": send_date}
-        response = self._post(self.uri_for("send"), json.dumps(body))
+        pass
 
     def unschedule(self):
         """Unschedules this campaign if it is currently scheduled."""
-        response = self._post(self.uri_for("unschedule"), json.dumps({}))
+        pass
 
     def delete(self):
         """Deletes this campaign."""
-        response = self._delete("/campaigns/%s.json" % self.campaign_id)
+        pass
 
     def summary(self):
         """Gets a summary of this campaign"""
-        response = self._get(self.uri_for("summary"))
-        return json_to_py(response)
+        pass
 
     def email_client_usage(self):
         """Gets the email clients that subscribers used to open the campaign"""
-        response = self._get(self.uri_for("emailclientusage"))
-        return json_to_py(response)
+        pass
 
     def lists_and_segments(self):
         """Retrieves the lists and segments to which this campaaign will be (or was) sent."""
-        response = self._get(self.uri_for("listsandsegments"))
-        return json_to_py(response)
+        pass
 
     def recipients(self, page=1, page_size=1000, order_field="email", order_direction="asc"):
         """Retrieves the recipients of this campaign."""
-        params = {
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("recipients"), params=params)
-        return json_to_py(response)
+        pass
 
     def opens(self, date="", page=1, page_size=1000, order_field="date", order_direction="asc"):
         """Retrieves the opens for this campaign."""
-        params = {
-            "date": date,
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("opens"), params=params)
-        return json_to_py(response)
+        pass
 
     def clicks(self, date="", page=1, page_size=1000, order_field="date", order_direction="asc"):
         """Retrieves the subscriber clicks for this campaign."""
-        params = {
-            "date": date,
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("clicks"), params=params)
-        return json_to_py(response)
+        pass
 
     def unsubscribes(self, date="", page=1, page_size=1000, order_field="date", order_direction="asc"):
         """Retrieves the unsubscribes for this campaign."""
-        params = {
-            "date": date,
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("unsubscribes"), params=params)
-        return json_to_py(response)
+        pass
 
     def spam(self, date="", page=1, page_size=1000, order_field="date", order_direction="asc"):
         """Retrieves the spam complaints for this campaign."""
-        params = {
-            "date": date,
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("spam"), params=params)
-        return json_to_py(response)
+        pass
 
     def bounces(self, date="", page=1, page_size=1000, order_field="date", order_direction="asc"):
         """Retrieves the bounces for this campaign."""
-        params = {
-            "date": date,
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("bounces"), params=params)
-        return json_to_py(response)
+        pass
 
     def uri_for(self, action):
-        return f"/campaigns/{self.campaign_id}/{action}.json"
+        pass

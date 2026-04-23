@@ -13,124 +13,69 @@ class Client(CreateSendBase):
 
     def create(self, company, timezone, country):
         """Creates a client."""
-
-        body = {
-            "CompanyName": company,
-            "TimeZone": timezone,
-            "Country": country}
-        response = self._post("/clients.json", json.dumps(body))
-        self.client_id = json_to_py(response)
-        return self.client_id
+        pass
 
     def details(self):
         """Gets the details of this client."""
-        response = self._get("/clients/%s.json" % self.client_id)
-        return json_to_py(response)
+        pass
 
     def campaigns(self, sent_from_date="", sent_to_date="", tags="", page=1, page_size=1000, order_direction="desc"):
         """Gets the sent campaigns belonging to this client."""
-        params = {
-            "sentfromdate": sent_from_date,
-            "senttodate": sent_to_date,
-            "page": page,
-            "tags": tags,
-            "pagesize": page_size,
-            "orderdirection": order_direction,
-        }
-        response = self._get(self.uri_for("campaigns"), params=params)
-        return json_to_py(response)
+        pass
 
     def scheduled(self):
         """Gets the currently scheduled campaigns belonging to this client."""
-        response = self._get(self.uri_for("scheduled"))
-        return json_to_py(response)
+        pass
 
     def drafts(self):
         """Gets the draft campaigns belonging to this client."""
-        response = self._get(self.uri_for("drafts"))
-        return json_to_py(response)
+        pass
 
     def tags(self):
         """Gets the list of tags belonging to this client."""
-        response = self._get(self.uri_for("tags"))
-        return json_to_py(response)
+        pass
 
     def lists(self):
         """Gets the subscriber lists belonging to this client."""
-        response = self._get(self.uri_for("lists"))
-        return json_to_py(response)
+        pass
 
     def lists_for_email(self, email_address):
         """Gets the lists across a client to which a subscriber with a particular
         email address belongs."""
-        params = {"email": email_address}
-        response = self._get(self.uri_for("listsforemail"), params=params)
-        return json_to_py(response)
+        pass
 
     def segments(self):
         """Gets the segments belonging to this client."""
-        response = self._get(self.uri_for("segments"))
-        return json_to_py(response)
+        pass
 
     def suppressionlist(self, page=1, page_size=1000, order_field="email", order_direction="asc"):
         """Gets this client's suppression list."""
-        params = {
-            "page": page,
-            "pagesize": page_size,
-            "orderfield": order_field,
-            "orderdirection": order_direction}
-        response = self._get(self.uri_for("suppressionlist"), params=params)
-        return json_to_py(response)
+        pass
 
     def suppress(self, email):
         """Adds email addresses to a client's suppression list"""
-        body = {
-            "EmailAddresses": [email] if isinstance(email, str) else email}
-        response = self._post(self.uri_for("suppress"), json.dumps(body))
+        pass
 
     def unsuppress(self, email):
         """Unsuppresses an email address by removing it from the the client's
         suppression list"""
-        params = {"email": email}
-        response = self._put(self.uri_for("unsuppress"),
-                             body=" ", params=params)
+        pass
 
     def templates(self):
         """Gets the templates belonging to this client."""
-        response = self._get(self.uri_for("templates"))
-        return json_to_py(response)
+        pass
 
     def set_basics(self, company, timezone, country):
-        body = {
-            "CompanyName": company,
-            "TimeZone": timezone,
-            "Country": country}
-        response = self._put(self.uri_for('setbasics'), json.dumps(body))
+        pass
 
     def set_payg_billing(self, currency, can_purchase_credits, client_pays, markup_percentage,
                          markup_on_delivery=0, markup_per_recipient=0):
         """Sets the PAYG billing settings for this client."""
-        body = {
-            "Currency": currency,
-            "CanPurchaseCredits": can_purchase_credits,
-            "ClientPays": client_pays,
-            "MarkupPercentage": markup_percentage,
-            "MarkupOnDelivery": markup_on_delivery,
-            "MarkupPerRecipient": markup_per_recipient}
-        response = self._put(self.uri_for('setpaygbilling'), json.dumps(body))
+        pass
 
     def set_monthly_billing(self, currency, client_pays, markup_percentage, monthly_scheme=None):
         """Sets the monthly billing settings for this client."""
-        body = {
-            "Currency": currency,
-            "ClientPays": client_pays,
-            "MarkupPercentage": markup_percentage}
-
-        if monthly_scheme is not None:
-            body["MonthlyScheme"] = monthly_scheme
-
-        response = self._put(self.uri_for(
-            'setmonthlybilling'), json.dumps(body))
+        pass
 
     def transfer_credits(self, credits, can_use_my_credits_when_they_run_out):
         """Transfer credits to or from this client.
@@ -151,36 +96,27 @@ class Client(CreateSendBase):
               account now
           }
         """
-        body = {
-            "Credits": credits,
-            "CanUseMyCreditsWhenTheyRunOut": can_use_my_credits_when_they_run_out}
-        response = self._post(self.uri_for('credits'), json.dumps(body))
-        return json_to_py(response)
+        pass
 
     def people(self):
         """gets people associated with the client"""
-        response = self._get(self.uri_for('people'))
-        return json_to_py(response)
+        pass
 
     def get_primary_contact(self):
         """retrieves the primary contact for this client"""
-        response = self._get(self.uri_for('primarycontact'))
-        return json_to_py(response)
+        pass
 
     def set_primary_contact(self, email):
         """assigns the primary contact for this client"""
-        params = {"email": email}
-        response = self._put(self.uri_for('primarycontact'), params=params)
-        return json_to_py(response)
+        pass
 
     def delete(self):
         """Deletes this client."""
-        response = self._delete("/clients/%s.json" % self.client_id)
+        pass
 
     def journeys(self):
         """Retrieves the journeys associated with the client"""
-        response = self._get(self.uri_for('journeys'))
-        return json_to_py(response)
+        pass
 
     def uri_for(self, action):
-        return f"/clients/{self.client_id}/{action}.json"
+        pass
